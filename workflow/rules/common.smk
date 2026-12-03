@@ -807,7 +807,8 @@ def get_dataset_output():
         final_output.append(DATASET_DIR / "database.db")
     if config["plotting"]["activate"]:
         final_output.append(DATASET_DIR / "plots" / "mapping_summary.png")
-        final_output.append(DATASET_DIR / "plots" / "variant_summary.png")
+        if config["snpeff"]["activate"] or config["database"]["activate"]:
+            final_output.append(DATASET_DIR / "plots" / "variant_summary.png")
         if config["cnv"]["activate"] or config["database"]["activate"]:
             final_output.append(DATASET_DIR / "plots" / "depth_summary.png")
             final_output.append(DATASET_DIR / "plots" / "cnv_summary.png")
