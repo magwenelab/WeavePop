@@ -27,7 +27,8 @@ gdpi <- 600
 
 
 print("Reading files...")
-mapq<- read.delim(mapq_input, header = FALSE, col.names = c("accession", "start", "end", "mapq"), stringsAsFactors = TRUE)
+mapq<- read.delim(mapq_input, header = FALSE, col.names = c("accession", "start", "end", "mapq"), stringsAsFactors = TRUE)%>%
+  filter(!is.na(mapq))
 cnv <- read.delim(cnv_input, sep= "\t", header = TRUE, stringsAsFactors = TRUE, na = c("", "N/A", "NA"))
 chrom_names <- read.csv(chroms_input,sep= ",", header = TRUE, stringsAsFactors = TRUE, na = c("", "N/A"))
 loci_table <- read.delim(loci_input, header = TRUE, stringsAsFactors = TRUE, na = c("", "N/A"))

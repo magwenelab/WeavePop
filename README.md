@@ -188,6 +188,7 @@ Changes not yet included in a new release:
 * Create `variant_summary.png`: Plot with number of filtered variants and the percentage of them in each privateness and impact categories.
 * Remove the `scale` config parameter.
 * Add the option to do the dataset plots in the `join_datasets` workflow.
-* Add calculation of std dev of normalized depth per chromosome and slope of lm of normalized depth per chromosome to cnv_chromosomes.tsv and use it for flags in cnv_summary.png and new depth_uniformity_summary.png
+* Add calculation of std dev of normalized depth per chromosome and slope of lm of normalized depth per chromosome to cnv_chromosomes.tsv and use it for flags in `cnv_summary.png` and new `depth_uniformity_summary.png`
 * Fix number of variants in plots
-* Rename directory of shiny app to `weavepop_shiny`.
+* Rename directory of shiny app to `weavepop-shiny`.
+* In the processing of mapping quality (mapq) omit MAPQ in sites with 0 depth, instead of reporting 0, and use median instead of mean when summarizing MAPQ per window.
